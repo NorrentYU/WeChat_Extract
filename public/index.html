@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>公众号提取工作台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">BlockBeats Workflow</p>
+          <h1>公众号提取工作台</h1>
+          <p class="subtitle">登录、搜索、同步、抓取、导出，压缩成一个连续流程。</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-pill" id="sessionStatus">未登录</span>
+          <button class="ghost-button" id="logoutButton" type="button" hidden>退出登录</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="rail">
+          <section class="surface">
+            <p class="section-label">流程</p>
+            <ol class="step-list" id="stepList"></ol>
+          </section>
+
+          <section class="surface">
+            <p class="section-label">当前进度</p>
+            <div class="progress-stack" id="progressStack"></div>
+            <div class="fact-list" id="summaryFacts"></div>
+          </section>
+
+          <section class="surface">
+            <p class="section-label">运行信息</p>
+            <div class="log-list" id="logList"></div>
+          </section>
+        </aside>
+
+        <section class="workspace">
+          <section class="workspace-block">
+            <div class="block-header">
+              <div>
+                <p class="section-label">步骤 1</p>
+                <h2>扫码登录</h2>
+              </div>
+            </div>
+            <div class="login-grid">
+              <div class="login-panel">
+                <div class="qr-stage" id="qrStage">
+                  <p class="muted">点击开始登录后显示二维码。</p>
+                </div>
+                <div class="inline-actions">
+                  <button class="primary-button" id="loginButton" type="button">开始登录</button>
+                </div>
+              </div>
+
+              <div class="account-panel" id="accountPanel">
+                <p class="muted">登录成功后会显示当前公众号身份。</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="workspace-block">
+            <div class="block-header">
+              <div>
+                <p class="section-label">步骤 2</p>
+                <h2>搜索并选择公众号</h2>
+              </div>
+            </div>
+            <form class="search-bar" id="searchForm">
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="输入公众号名称"
+                autocomplete="off"
+              />
+              <button class="primary-button" type="submit">搜索</button>
+            </form>
+            <div class="selected-account" id="selectedAccount"></div>
+            <div class="result-list" id="resultList"></div>
+            <div class="inline-actions">
+              <button class="ghost-button" id="loadMoreButton" type="button" hidden>加载更多</button>
+            </div>
+          </section>
+
+          <section class="workspace-block">
+            <div class="block-header">
+              <div>
+                <p class="section-label">步骤 3</p>
+                <h2>开始提取</h2>
+              </div>
+            </div>
+
+            <div class="control-grid">
+              <label class="field">
+                <span>代理节点</span>
+                <input type="url" id="proxyInput" />
+              </label>
+              <label class="field">
+                <span>导出文件夹</span>
+                <div class="folder-row">
+                  <button class="ghost-button" id="pickFolderButton" type="button">选择文件夹</button>
+                  <span class="folder-name" id="folderName">尚未选择</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="inline-actions">
+              <button class="primary-button" id="startButton" type="button">开始提取</button>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
