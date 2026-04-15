@@ -29,4 +29,3 @@ npm run dev
 
 - Use a Chromium-based browser because the export step depends on the File System Access API.
 - Runtime session state and staged article HTML are written under `.runtime/`.
-- The default proxy node is prefilled as `https://blue-recipe-8319.wangyoujia6.workers.dev/`.
